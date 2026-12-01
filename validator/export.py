@@ -73,10 +73,12 @@ def build_export():
         attempt = contribute.load_yaml(d / "attempt.yaml") if (d / "attempt.yaml").exists() else {}
         contract = contracts_map.get((attempt.get("market"), attempt.get("contractVersion")))
         completeness = contribute.completeness_percent(contract, report) if contract else 0
+        systems = [{"name": s.get("name"), "version": s.get("version")}
+                   for s in (attempt.get("systems") or []) if isinstance(s, dict)]
         sketches.append({"id": d.name, "market": attempt.get("market"), "contractVersion": attempt.get("contractVersion"),
                          "attemptType": attempt.get("attemptType"), "submitter": attempt.get("submitter"),
-                         "filedAt": attempt.get("filedAt"), "notes": attempt.get("notes"), "completeness": completeness,
-                         "report": report.summary()})
+                         "filedAt": attempt.get("filedAt"), "notes": attempt.get("notes"), "systems": systems,
+                         "completeness": completeness, "report": report.summary()})
 
     return {
         "repository": _repository(),

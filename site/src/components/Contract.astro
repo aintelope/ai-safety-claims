@@ -196,7 +196,10 @@ const sections = [
         <tbody>
           {marketSketches.map((s: any) => (
             <tr>
-              <td><a href={href(`sketches/${s.id}/`)}><code>{s.id}</code></a></td>
+              <td>
+                <a href={href(`sketches/${s.id}/`)}><code>{s.id}</code></a>
+                {s.systems?.length > 0 && <div class="muted">{s.systems.map((sys: any) => sys.name).join("; ")}</div>}
+              </td>
               <td class="num">{s.completeness ?? 0}%</td>
               <td>{s.report.status}</td>
               <td class="num">{s.report.blocking.length}</td>

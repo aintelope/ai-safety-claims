@@ -54,7 +54,17 @@ const sections = [
     </li>
   </ul>
 
-  {sketch.notes && <p>{sketch.notes}</p>}
+  {sketch.systems?.length > 0 && (
+    <section>
+      <h2>System</h2>
+      <ul>
+        {sketch.systems.map((sys: any) => (
+          <li>{sys.name}{sys.version && <> · <span class="muted">{sys.version}</span></>}</li>
+        ))}
+      </ul>
+    </section>
+  )}
+  {sketch.notes && <p class="note">{sketch.notes}</p>}
   {sections.filter(([, items]) => items.length > 0).map(([title, items]) => (
     <section>
       <h2>{title}</h2>

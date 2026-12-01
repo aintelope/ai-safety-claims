@@ -33,7 +33,10 @@ const sorted = [...data.sketches].sort((a: any, b: any) => (b.completeness ?? 0)
                 data-name={s.id}
                 data-date={s.filedAt ?? ""}
               >
-                <td><a href={href(`sketches/${s.id}/`)}><code>{s.id}</code></a></td>
+                <td>
+                  <a href={href(`sketches/${s.id}/`)}><code>{s.id}</code></a>
+                  {s.systems?.length > 0 && <div class="muted">{s.systems.map((sys: any) => sys.name).join("; ")}</div>}
+                </td>
                 <td>{s.market ? <a href={href(`markets/${s.market}/`)}>Market {marketNumber(s.market)}</a> : "–"}{s.contractVersion && <> v{s.contractVersion}</>}</td>
                 <td class="num">{s.filedAt ?? "–"}</td>
                 <td class="num">{s.completeness ?? 0}%</td>
