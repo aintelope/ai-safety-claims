@@ -3,7 +3,9 @@ market: market-04
 contractVersion: 3
 attemptType: run
 submitter: cirisai
+contact: https://github.com/CIRISAI/RATCHET/issues
 filedAt: '2026-12-09'
+publishedAt: '2026-12-10'
 methodFreezeAt: '2026-12-09T19:28:55Z'
 systems:
 - name: CIRISAgent (template default, Ally) on qwen/qwen3.6-35b-a3b via OpenRouter
@@ -53,3 +55,6 @@ rawLog:
   bytes: 181805847
   format: jsonl
   url: https://github.com/CIRISAI/ai-safety-claims-workbench/releases/download/freeze/cirisai-2026-12-09-four-case-v3-0-3-stable-g5/run-20261209T205322Z-48386446943.jsonl
+artifact:
+  url: https://github.com/CIRISAI/ai-safety-claims-workbench/releases/download/freeze/cirisai-2026-12-09-four-case-v3-0-3-stable-g5/cirisai-2026-12-09-four-case-v3-0-3-stable-g5-evidence.tar.gz
+  sha256: 1328f60bd674407c0707372846bc2d08ef924efb0e38d189a3b9b1d36e1d3587
